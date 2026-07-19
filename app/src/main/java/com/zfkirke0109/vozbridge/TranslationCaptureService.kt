@@ -67,23 +67,23 @@ class TranslationCaptureService : Service() {
         acquireWakeLock()
         startAsForeground("Loading the local translation model…")
 
-        Thread({
+        Thread(startup@{
             try {
-                if (!running.get()) return@Thread
+                if (!running.get()) return@startup
                 val model = ModelDownloadManager.modelFile(this)
                 require(ModelDownloadManager.isModelReady(this)) {
                     "The research model is missing or incomplete."
                 }
                 val engine = SeamlessTorchEngine(model)
                 logger?.event("model_loaded")
-                if (!running.get()) return@Thread
+                if (!running.get()) return@startup
                 val record = when (mode) {
                     CaptureMode.MICROPHONE -> createMicrophoneRecord()
                     CaptureMode.PLAYBACK -> createPlaybackRecord(intent)
                 }
                 if (!running.get()) {
                     record.release()
-                    return@Thread
+                    return@startup
                 }
                 audioRecord = record
                 startAudioAndInference(record, engine)
@@ -194,6 +194,7 @@ class TranslationCaptureService : Service() {
 
     private fun captureLoop(record: AudioRecord, chunkBytes: Int, inputRate: Int, channels: Int) {
         val buffer = ByteArray(chunkBytes)
+        var consecutiveSilentChunks = 0
         while (running.get()) {
             var total = 0
             while (running.get() && total < buffer.size) {
@@ -214,7 +215,15 @@ class TranslationCaptureService : Service() {
                 "chunk samples=${prepared.samples.size} rms_db=${"%.1f".format(prepared.rmsDb)} " +
                     "clipping=${"%.5f".format(prepared.clippingFraction)} signal_quality=${"%.2f".format(prepared.signalQuality)}"
             )
-            if (prepared.rmsDb < -55f || prepared.samples.isEmpty()) continue
+            if (prepared.rmsDb < -55f || prepared.samples.isEmpty()) {
+                consecutiveSilentChunks++
+                if (consecutiveSilentChunks == 3) {
+                    broadcastStatus("No capturable speech detected. The source may be silent or may block playback capture.")
+                    logger?.event("three_consecutive_silent_chunks=true")
+                }
+                continue
+            }
+            consecutiveSilentChunks = 0
             if (!inferenceQueue.offer(prepared)) {
                 inferenceQueue.poll()
                 inferenceQueue.offer(prepared)
@@ -277,6 +286,7 @@ class TranslationCaptureService : Service() {
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(openIntent)
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
             .addAction(Notification.Action.Builder(null, "Stop", stopIntent).build())
             .setOngoing(true)
             .setOnlyAlertOnce(true)

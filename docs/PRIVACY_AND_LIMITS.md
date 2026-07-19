@@ -16,8 +16,10 @@ The only built-in network operation is the optional HTTPS model download from th
 
 - Raw audio.
 - Video frames.
-- Captions or full transcripts.
+- Captions or full transcripts in app-managed files. During a live session, the latest caption can appear in the private foreground notification and floating overlay so the feature is usable.
 - Contacts, messages, browsing history, or social-media credentials.
+
+The foreground notification is marked private for lock-screen redaction, but Android and device-owner policies ultimately control notification presentation.
 
 ## Playback-capture restrictions
 

@@ -13,6 +13,8 @@ Date: 2026-07-19
 - Playback and microphone modes both request `RECORD_AUDIO`; playback also requires fresh MediaProjection consent.
 - Stopping while the large model loads cannot continue into a new capture session.
 - Capture errors are surfaced through status, notification, and the transcript-free technical log.
+- Three consecutive silent chunks produce an honest source-silent/source-blocked warning.
+- The foreground notification requests private lock-screen visibility.
 
 ## Not validated in this environment
 
