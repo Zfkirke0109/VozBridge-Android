@@ -50,6 +50,8 @@ Read [`MODEL_NOTICE.md`](MODEL_NOTICE.md) before distributing a build.
 - [`docs/FACT_CHECK.md`](docs/FACT_CHECK.md) — verified claims, corrections, and primary sources.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how capture, resampling, inference, glossary, overlay, and logs connect.
 - [`docs/DEVICE_TEST_PLAN.md`](docs/DEVICE_TEST_PLAN.md) — exact S23 Ultra validation gates.
+- [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md) — what was and was not proven locally.
+- [`docs/PUBLISH_TO_GITHUB.md`](docs/PUBLISH_TO_GITHUB.md) — one-command repository publishing.
 - [`docs/PRIVACY_AND_LIMITS.md`](docs/PRIVACY_AND_LIMITS.md) — privacy behavior and Android restrictions.
 - [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md) — decisions and implementation history.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md) — plain-English technical terms.

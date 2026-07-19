@@ -82,18 +82,20 @@ class MainActivity : Activity() {
 
         container.addView(Button(this).apply {
             text = "Download research model (~504 MB current file)"
-            setOnClickListener { showModelLicenseDialog() }
+            setOnClickListener { showModelLicenseDialog { downloadModel() } }
         })
         container.addView(Button(this).apply {
             text = "Import model file"
             setOnClickListener {
-                startActivityForResult(
-                    Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                        addCategory(Intent.CATEGORY_OPENABLE)
-                        type = "*/*"
-                    },
-                    REQUEST_IMPORT_MODEL
-                )
+                showModelLicenseDialog {
+                    startActivityForResult(
+                        Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                        },
+                        REQUEST_IMPORT_MODEL
+                    )
+                }
             }
         })
         container.addView(Button(this).apply {
@@ -169,7 +171,7 @@ class MainActivity : Activity() {
         setPadding(0, 18, 0, 18)
     }
 
-    private fun showModelLicenseDialog() {
+    private fun showModelLicenseDialog(onAccepted: () -> Unit) {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(40, 20, 40, 0)
@@ -187,7 +189,7 @@ class MainActivity : Activity() {
             .setTitle("Model license notice")
             .setView(box)
             .setNegativeButton("Cancel", null)
-            .setPositiveButton("Download", null)
+            .setPositiveButton("Continue", null)
             .create()
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
@@ -195,7 +197,7 @@ class MainActivity : Activity() {
                     toast("Read and check the license notice first.")
                 } else {
                     dialog.dismiss()
-                    downloadModel()
+                    onAccepted()
                 }
             }
         }

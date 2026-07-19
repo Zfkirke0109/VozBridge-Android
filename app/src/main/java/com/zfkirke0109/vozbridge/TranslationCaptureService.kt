@@ -69,15 +69,21 @@ class TranslationCaptureService : Service() {
 
         Thread({
             try {
+                if (!running.get()) return@Thread
                 val model = ModelDownloadManager.modelFile(this)
                 require(ModelDownloadManager.isModelReady(this)) {
                     "The research model is missing or incomplete."
                 }
                 val engine = SeamlessTorchEngine(model)
                 logger?.event("model_loaded")
+                if (!running.get()) return@Thread
                 val record = when (mode) {
                     CaptureMode.MICROPHONE -> createMicrophoneRecord()
                     CaptureMode.PLAYBACK -> createPlaybackRecord(intent)
+                }
+                if (!running.get()) {
+                    record.release()
+                    return@Thread
                 }
                 audioRecord = record
                 startAudioAndInference(record, engine)
@@ -168,7 +174,19 @@ class TranslationCaptureService : Service() {
         broadcastStatus("Listening locally — Portuguese to English")
         updateNotification("Listening locally — Portuguese to English")
 
-        captureThread = Thread({ captureLoop(record, chunkBytes, inputRate, channels) }, "VozBridge-Capture")
+        captureThread = Thread({
+            try {
+                captureLoop(record, chunkBytes, inputRate, channels)
+            } catch (throwable: Throwable) {
+                if (running.get()) {
+                    logger?.error("capture", throwable)
+                    broadcastStatus("Audio capture stopped: ${throwable.message ?: throwable.javaClass.simpleName}")
+                    updateNotification("Audio capture stopped — open VozBridge")
+                    stopPipeline("capture_failed")
+                    stopSelf()
+                }
+            }
+        }, "VozBridge-Capture")
         inferenceThread = Thread({ inferenceLoop(engine, glossaryRules) }, "VozBridge-Inference")
         captureThread?.start()
         inferenceThread?.start()
@@ -180,9 +198,10 @@ class TranslationCaptureService : Service() {
             var total = 0
             while (running.get() && total < buffer.size) {
                 val read = record.read(buffer, total, buffer.size - total, AudioRecord.READ_BLOCKING)
-                if (read <= 0) {
-                    logger?.event("audio_read_result=$read")
-                    if (read < 0) break
+                if (read < 0) {
+                    error("AudioRecord.read failed with code $read")
+                } else if (read == 0) {
+                    logger?.event("audio_read_result=0")
                 } else {
                     total += read
                 }

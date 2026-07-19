@@ -68,7 +68,9 @@ object ModelDownloadManager {
                                 downloaded += read
                                 if (downloaded - lastReported >= 4L * 1024 * 1024) {
                                     lastReported = downloaded
-                                    main.post { onProgress(downloaded, total) }
+                                    val progressDownloaded = downloaded
+                                    val progressTotal = total
+                                    main.post { onProgress(progressDownloaded, progressTotal) }
                                 }
                             }
                             output.fd.sync()
