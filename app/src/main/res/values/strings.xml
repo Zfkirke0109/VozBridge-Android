@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VozBridge</string>
+    <string name="notification_channel_name">Live translation</string>
+    <string name="notification_channel_description">Shows when VozBridge is actively capturing and translating audio.</string>
+</resources>
