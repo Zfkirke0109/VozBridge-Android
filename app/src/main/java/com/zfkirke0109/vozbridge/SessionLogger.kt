@@ -10,7 +10,7 @@ class SessionLogger(context: Context) {
     private val lock = Any()
 
     init {
-        event("session_started app=0.1.0-research transcript_logging=false audio_logging=false")
+        event("session_started app=1.0.0-alpha.1 transcript_logging=false audio_logging=false")
     }
 
     fun event(message: String) {

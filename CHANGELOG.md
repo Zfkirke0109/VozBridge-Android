@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-research — 2026-07-19
+## 1.0.0-alpha.1 — 2026-07-19
 
 - Created a native Android 10+ application foundation.
 - Added Android playback-audio capture with MediaProjection consent.

@@ -4,7 +4,7 @@
 
 VozBridge is a research-stage Android application designed first for a Samsung Galaxy S23 Ultra. It captures audio that Android allows an app to capture, processes it locally, runs Meta's experimental on-device SeamlessM4T UnitY-Small-S2T model, and shows translated English captions in a floating overlay.
 
-> **Current status: V0.1 research foundation.** The Android capture, model acquisition, local inference adapter, caption overlay, glossary, privacy controls, tests, and diagnostic logging are implemented. The Meta `.ptl` model still requires validation on a physical Galaxy S23 Ultra with the legacy PyTorch Lite runtime. Do not describe this version as production-ready until the device test gates in [`docs/DEVICE_TEST_PLAN.md`](docs/DEVICE_TEST_PLAN.md) pass.
+> **Current status: V1 research alpha (`1.0.0-alpha.1`).** The Android capture, model acquisition, local inference adapter, caption overlay, glossary, privacy controls, tests, and diagnostic logging are implemented. The Meta `.ptl` model still requires validation on a physical Galaxy S23 Ultra with the legacy PyTorch Lite runtime. Do not describe this version as production-ready until the device test gates in [`docs/DEVICE_TEST_PLAN.md`](docs/DEVICE_TEST_PLAN.md) pass.
 
 ## What Version 1 does
 
@@ -56,6 +56,7 @@ Read [`MODEL_NOTICE.md`](MODEL_NOTICE.md) before distributing a build.
 - [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md) — decisions and implementation history.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md) — plain-English technical terms.
 - [`docs/CREDITS.md`](docs/CREDITS.md) — projects and people whose work made this possible.
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — dependency and model attributions.
 - [`ROADMAP.md`](ROADMAP.md) — V1 completion criteria and later dubbing work.
 
 ## Architecture in one sentence

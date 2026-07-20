@@ -1,4 +1,4 @@
-# V0.1 validation report
+# V1 alpha validation report
 
 Date: 2026-07-19
 

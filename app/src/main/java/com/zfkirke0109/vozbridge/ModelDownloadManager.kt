@@ -47,7 +47,7 @@ object ModelDownloadManager {
                     readTimeout = 60_000
                     instanceFollowRedirects = true
                     requestMethod = "GET"
-                    setRequestProperty("User-Agent", "VozBridge/0.1 Android")
+                    setRequestProperty("User-Agent", "VozBridge/1.0-alpha1 Android")
                 }
 
                 try {
